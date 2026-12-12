@@ -3,14 +3,13 @@ public:
     int searchInsert(vector<int>& nums, int target) {
         int low=0;
         int high=nums.size()-1;
-        int index;
+        int mid=0;
         while(low<=high)
         {
-            int mid=(low+high)/2;
+            mid=(low+high)/2;
             if(nums[mid]==target)
             {
-                index=mid;
-                break;
+               return mid;
             }
             else if(nums[mid]<target)
             {
@@ -20,14 +19,8 @@ public:
             {
                 high=mid-1;
             }
-            index=mid;
+            
         }
-         if(nums[index]<target)
-            {
-                return index+1;
-            }
-        return index;    
-
-
+        return low;    
     }
 };
